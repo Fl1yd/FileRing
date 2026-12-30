@@ -1,0 +1,109 @@
+<Window
+    x:Class="FileRing.Views.CardWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="clr-namespace:FileRing.Core"
+    xmlns:views="clr-namespace:FileRing.Views"
+    Title="{x:Static core:Texts.AppName}"
+    Width="344"
+    xml:lang="ru-RU"
+    AllowsTransparency="True"
+    Background="{x:Null}"
+    FontFamily="{StaticResource Font}"
+    FontSize="{StaticResource TextSize}"
+    Foreground="{StaticResource Ink}"
+    ResizeMode="NoResize"
+    ShowActivated="False"
+    ShowInTaskbar="False"
+    SizeToContent="Height"
+    Topmost="True"
+    UseLayoutRounding="True"
+    WindowStyle="None">
+
+    <ItemsControl x:Name="CardList" Focusable="False">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Grid
+                    Width="320"
+                    Margin="12,6"
+                    MouseEnter="OnMouseEnterCard"
+                    MouseLeave="OnMouseLeaveCard">
+                    <Border Background="{StaticResource Surface}" CornerRadius="22" />
+                    <Grid Height="160" Margin="8">
+                        <Border Background="{StaticResource Screen}" CornerRadius="14" />
+                        <Border CornerRadius="14">
+                            <Border.Background>
+                                <ImageBrush ImageSource="{Binding Thumbnail}" Stretch="UniformToFill" />
+                            </Border.Background>
+                        </Border>
+                        <Border Background="{StaticResource CardShade}" CornerRadius="14" />
+
+                        <StackPanel Margin="14" VerticalAlignment="Bottom">
+                            <TextBlock
+                                x:Name="Status"
+                                FontSize="17"
+                                FontWeight="Medium"
+                                Text="{Binding StatusText}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Foreground="{StaticResource SoftInk}"
+                                Text="{Binding Name}"
+                                TextTrimming="CharacterEllipsis" />
+                            <Border
+                                Height="8"
+                                Margin="0,10,0,0"
+                                Background="{StaticResource CardTrack}"
+                                CornerRadius="4"
+                                Visibility="{Binding IsActive, Converter={StaticResource VisibleWhen}}">
+                                <ProgressBar
+                                    Style="{StaticResource ProgressLine}"
+                                    Value="{Binding Progress, Mode=OneWay}" />
+                            </Border>
+                        </StackPanel>
+
+                        <Button
+                            Margin="6"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            AutomationProperties.Name="{views:Word ShowInFolder}"
+                            Click="OnShowClick"
+                            Style="{StaticResource PictureButton}"
+                            ToolTip="{views:Word ShowInFolder}"
+                            Visibility="{Binding IsDone, Converter={StaticResource VisibleWhen}}">
+                            <Path
+                                Data="{StaticResource ShowIcon}"
+                                Stroke="{StaticResource Ink}"
+                                StrokeThickness="2" />
+                        </Button>
+                        <views:CopyButton
+                            Margin="52,6,6,6"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            AutomationProperties.Name="{views:Word Copy}"
+                            Foreground="{StaticResource Ink}"
+                            Style="{StaticResource PictureButton}"
+                            ToolTip="{views:Word Copy}"
+                            Visibility="{Binding IsDone, Converter={StaticResource VisibleWhen}}" />
+                        <Button
+                            Margin="6"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            AutomationProperties.Name="{Binding CloseText}"
+                            Click="OnCloseClick"
+                            Style="{StaticResource PictureButton}"
+                            ToolTip="{Binding CloseText}">
+                            <Path Style="{StaticResource CrossMark}" />
+                        </Button>
+                    </Grid>
+                </Grid>
+
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                        <Setter TargetName="Status" Property="Foreground" Value="{StaticResource ErrorInk}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</Window>

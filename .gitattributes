@@ -1,0 +1,2 @@
+# The same line endings for everyone, no matter how git is set up
+* text=auto eol=lf

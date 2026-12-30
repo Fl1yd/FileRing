@@ -1,0 +1,63 @@
+<UserControl
+    x:Class="FileRing.Views.SettingsPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="clr-namespace:FileRing.Views"
+    Focusable="False">
+
+    <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Style="{StaticResource SettingsGroup}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource GroupTitle}" Text="{views:Word GroupRing}" />
+                    <DockPanel Height="48">
+                        <Border Style="{StaticResource SegmentFrame}">
+                            <StackPanel x:Name="KeyChoices" Orientation="Horizontal" />
+                        </Border>
+                        <TextBlock VerticalAlignment="Center" Text="{views:Word Key}" />
+                    </DockPanel>
+                    <CheckBox
+                        x:Name="SkipFullscreen"
+                        Content="{views:Word SkipFullscreen}"
+                        Style="{StaticResource CheckRow}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource SettingsGroup}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource GroupTitle}" Text="{views:Word GroupVideo}" />
+                    <DockPanel Height="48">
+                        <Border Style="{StaticResource SegmentFrame}">
+                            <StackPanel x:Name="EncoderChoices" Orientation="Horizontal" />
+                        </Border>
+                        <TextBlock VerticalAlignment="Center" Text="{views:Word Encoder}" />
+                    </DockPanel>
+                    <DockPanel Height="48">
+                        <StackPanel x:Name="LimitBoxes" DockPanel.Dock="Right" Orientation="Horizontal" />
+                        <TextBlock VerticalAlignment="Center" Text="{views:Word Limits}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource SettingsGroup}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource GroupTitle}" Text="{views:Word GroupApp}" />
+                    <DockPanel Height="48">
+                        <Border Style="{StaticResource SegmentFrame}">
+                            <StackPanel x:Name="LanguageChoices" Orientation="Horizontal" />
+                        </Border>
+                        <TextBlock VerticalAlignment="Center" Text="{views:Word LanguageChoice}" />
+                    </DockPanel>
+                    <CheckBox
+                        x:Name="Autostart"
+                        Content="{views:Word Autostart}"
+                        Style="{StaticResource CheckRow}" />
+                    <CheckBox
+                        x:Name="ContextMenuItem"
+                        Content="{views:Word ContextMenu}"
+                        Style="{StaticResource CheckRow}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

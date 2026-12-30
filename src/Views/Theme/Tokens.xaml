@@ -1,0 +1,49 @@
+<!-- Colors, font and sizes. There are no raw colors anywhere else in the app. -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+
+    <FontFamily x:Key="Font">pack://application:,,,/FileRing;component/Assets/#Unbounded</FontFamily>
+    <system:Double x:Key="TextSize">12.5</system:Double>
+    <system:Double x:Key="HeadingSize">15</system:Double>
+    <!-- Only the installer needs it -->
+    <system:Double x:Key="ResultSize">22</system:Double>
+
+    <!-- The body and what is on it, from dark to light -->
+    <SolidColorBrush x:Key="Well" Color="#151517" />
+    <SolidColorBrush x:Key="Surface" Color="#1F1F21" />
+    <SolidColorBrush x:Key="Screen" Color="#2B2B2E" />
+    <SolidColorBrush x:Key="Raised" Color="#3A3A3E" />
+
+    <!-- Keys: each action has its own color, the same in the ring and in the window -->
+    <SolidColorBrush x:Key="KeyOrange" Color="#FF5A2B" />
+    <SolidColorBrush x:Key="KeyCream" Color="#F6F1E4" />
+    <SolidColorBrush x:Key="KeyYellow" Color="#FFD43A" />
+    <SolidColorBrush x:Key="KeyPink" Color="#F5A9C4" />
+    <SolidColorBrush x:Key="KeyBlue" Color="#6FA8FF" />
+    <SolidColorBrush x:Key="KeyQuiet" Color="#434348" />
+    <SolidColorBrush x:Key="KeyChosen" Color="#FFFFFF" />
+
+    <!-- Text -->
+    <SolidColorBrush x:Key="Ink" Color="#F6F1E4" />
+    <SolidColorBrush x:Key="SoftInk" Color="#D2CEC4" />
+    <SolidColorBrush x:Key="QuietInk" Color="#B4B1AA" />
+    <SolidColorBrush x:Key="InkOnKey" Color="#1F1F21" />
+    <SolidColorBrush x:Key="ErrorInk" Color="#FFA08A" />
+
+    <!-- The preview darkens where words sit on it -->
+    <SolidColorBrush x:Key="PictureShade" Color="#AD18181A" />
+    <SolidColorBrush x:Key="CardTrack" Color="#40FFFFFF" />
+    <LinearGradientBrush x:Key="CardShade" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0.2" Color="#00141416" />
+        <GradientStop Offset="0.75" Color="#EB141416" />
+    </LinearGradientBrush>
+
+    <Geometry x:Key="CrossIcon">M1 1 11 11M11 1 1 11</Geometry>
+    <Geometry x:Key="ShowIcon">M6 2H1V14H13V9M9 1H14V6M14 1 7 8</Geometry>
+    <Geometry x:Key="CopyIcon">M5 5H14V15H5ZM10 1H1V11</Geometry>
+    <Geometry x:Key="DoneIcon">M1 7 6 12 14 2</Geometry>
+    <Geometry x:Key="TickIcon">M5 11.5 9.5 16 17 7</Geometry>
+    <Geometry x:Key="SettingsIcon">M0 4H8M15 4H17M0 12H2M9 12H17M14.5 4A3 3 0 1 1 8.5 4 3 3 0 0 1 14.5 4M8.5 12A3 3 0 1 1 2.5 12 3 3 0 0 1 8.5 12</Geometry>
+</ResourceDictionary>

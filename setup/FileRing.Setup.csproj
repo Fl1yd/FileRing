@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Every Windows has this .NET: the installer has nothing to unpack before it can start -->
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <UseWPF>true</UseWPF>
+    <!-- Same name as the app: the shared colors find the font by it. build.ps1 renames the file -->
+    <AssemblyName>FileRing</AssemblyName>
+    <RootNamespace>FileRing.Setup</RootNamespace>
+    <AssemblyTitle>FileRing</AssemblyTitle>
+    <Company>Fl1yd</Company>
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationIcon>..\src\Assets\ring.ico</ApplicationIcon>
+    <ApplicationManifest>..\src\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Take the reference assemblies from Windows itself instead of downloading them -->
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride>$(SystemRoot)\Microsoft.NET\Framework64\v4.0.30319</FrameworkPathOverride>
+    <AssemblySearchPaths>$(FrameworkPathOverride)\WPF;$(FrameworkPathOverride);$(AssemblySearchPaths)</AssemblySearchPaths>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\src\Core\RingKey.cs" Link="Core\RingKey.cs" />
+    <Compile Include="..\src\Ring\KeyShape.cs" Link="Ring\KeyShape.cs" />
+    <Compile Include="..\src\Ring\RingIcons.cs" Link="Ring\RingIcons.cs" />
+    <Page Include="..\src\Views\Theme\Tokens.xaml" Link="Theme\Tokens.xaml" />
+    <Page Include="..\src\Views\Theme\Controls.xaml" Link="Theme\Controls.xaml" />
+    <Resource Include="..\src\Assets\*.ttf" LinkBase="Assets" />
+    <Resource Include="..\src\Assets\ring.ico" Link="Assets\ring.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.IO" />
+    <Using Include="System.Linq" />
+    <Using Include="System.Threading.Tasks" />
+  </ItemGroup>
+
+  <!-- With the archive inside: the installer, without it: the uninstaller. build.ps1 builds both -->
+  <ItemGroup Condition="'$(AppArchive)' != ''">
+    <EmbeddedResource Include="$(AppArchive)" LogicalName="app.zip" />
+    <EmbeddedResource Include="$(Uninstaller)" LogicalName="uninstall.exe" />
+  </ItemGroup>
+
+</Project>

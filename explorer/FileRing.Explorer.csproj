@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Every Windows has this .NET. The app's own .NET can't be loaded into Explorer -->
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <!-- The version is written to the registry, see src/Shell/ContextMenu.cs -->
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Reference assemblies come from Windows itself instead of being downloaded -->
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride>$(SystemRoot)\Microsoft.NET\Framework64\v4.0.30319</FrameworkPathOverride>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\src\Shell\MenuProtocol.cs" />
+    <EmbeddedResource Include="..\src\Assets\ring.ico" LogicalName="ring.ico" />
+  </ItemGroup>
+
+</Project>

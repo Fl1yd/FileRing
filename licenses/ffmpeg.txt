@@ -1,0 +1,5 @@
+ffmpeg.exe is a separate program, used unmodified, licensed under the GNU General Public License version 3 or later.
+License: https://www.gnu.org/licenses/gpl-3.0.html, its text is also in FileRing.txt next to this file
+Build: n8.1.3-18-g46d899d7a0, https://github.com/ShareX/FFmpeg/releases/tag/v8.1.1
+Source code: https://github.com/FFmpeg/FFmpeg/tree/46d899d7a0
+Build scripts: https://github.com/ShareX/FFmpeg-Builds/tree/b56b8d746670bdffe0c08de3f9bfd462176c8404

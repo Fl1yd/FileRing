@@ -1,0 +1,7 @@
+# Build tools and cache
+.sdk/
+.cache/
+
+# The finished app and its archives
+dist/
+release/
